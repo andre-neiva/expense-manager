@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: expense-manager
+  datasource:
+    url: jdbc:postgresql://localhost:5432/expenses
+    username: ${DB_USER:expenses}
+    password: ${DB_PASSWORD:expenses}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
